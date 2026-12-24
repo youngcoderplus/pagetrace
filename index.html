@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>HighlightFlow | PDF Highlights</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header class="topbar"><a href="#home" class="brand"><span class="brand-icon">✦</span> HighlightFlow</a><span
+            class="badge">No account</span></header>
+    <main id="home" class="shell">
+        <section class="intro">
+            <div class="eyebrow">HIGHLIGHT EXTRACTION WORKSPACE</div>
+            <h1>Turn highlights into <span>clearer notes.</span></h1>
+            <p>Upload an annotated PDF, review its highlighted passages by chapter, then export a focused reading
+                document. We're building the extraction engine next.</p>
+        </section>
+        <div class="workspace">
+            <section class="panel">
+                <div class="step">01 / SELECT YOUR BOOK</div>
+                <h2>Upload a highlighted PDF</h2>
+                <div id="dropZone" class="dropzone" role="button" tabindex="0"
+                    aria-label="Choose a PDF or drag and drop">
+                    <div class="doc-icon">↥</div><strong>Drag your PDF here</strong>
+                    <p>or choose a file from your computer</p><button type="button" id="browseBtn"
+                        class="primary">Browse files</button><input type="file" id="fileInput"
+                        accept="application/pdf,.pdf" hidden><small>PDF only · Up to 100 MB · Never uploaded to a
+                        server</small>
+                </div>
+                <p id="message" class="message" role="status" aria-live="polite"></p>
+                <div id="fileCard" class="file-card" hidden>
+                    <div class="file-symbol">PDF</div>
+                    <div class="file-details"><strong id="fileName"></strong><span id="fileSize"></span></div><button
+                        type="button" id="removeBtn" class="icon-btn" aria-label="Remove PDF">×</button>
+                </div>
+                <div class="actions"><button type="button" id="previewBtn" class="secondary" disabled>Preview
+                        PDF</button><button type="button" id="extractBtn" class="primary" disabled>Extract highlights
+                        →</button></div>
+            </section>
+            <section class="panel results">
+                <div class="step">02 / ORGANIZE & EXPORT</div>
+                <div class="results-heading">
+                    <h2>Reading notes</h2><span id="statusPill" class="status">No PDF selected</span>
+                </div>
+                <div id="emptyState" class="empty">
+                    <div class="empty-icon">❝</div>
+                    <h3>Your book insights will appear here</h3>
+                    <p>After extraction is implemented, highlights will appear beneath their original chapter and
+                        section headings, with page references.</p>
+                </div>
+                <div id="readyState" class="ready" hidden>
+                    <h3>PDF ready to preview</h3>
+                    <p id="readyMessage"></p>
+                    <p class="hint">Highlight extraction and chapter detection are not connected yet. No text has been
+                        extracted.</p>
+                </div>
+                <div class="export-actions">
+
+                            <button
+                                id="copyBtn"
+                                type="button"
+                                disabled
+                            >
+                                📋 Copy All
+                            </button>
+
+                            <button
+                                id="downloadPdfBtn"
+                                type="button"
+                                disabled
+                            >
+                                ↓ Download PDF
+                            </button>
+
+                            <button
+                                id="downloadWordBtn"
+                                type="button"
+                                disabled
+                            >
+                                ↓ Word
+                            </button>
+
+                </div>
+            </section>
+        </div>
+        <section class="how">
+            <div><span class="step">HOW IT WILL WORK</span>
+                <h2>From marks to meaning</h2>
+            </div>
+            <div class="flow">
+                <div><b>1</b><strong>Upload</strong><span>Choose your annotated PDF</span></div>
+                <div><b>2</b><strong>Extract</strong><span>Read actual highlighted passages</span></div>
+                <div><b>3</b><strong>Arrange</strong><span>Match chapter & subtopic</span></div>
+                <div><b>4</b><strong>Download</strong><span>Save clean PDF or DOCX notes</span></div>
+            </div>
+        </section>
+    </main>
+    <dialog id="pdfDialog">
+        <div class="dialog-head"><strong id="dialogTitle">PDF preview</strong><button id="closeDialog" type="button"
+                class="icon-btn" aria-label="Close preview">×</button></div><iframe id="pdfFrame"
+            title="Selected PDF preview"></iframe>
+    </dialog>
+    <footer>HighlightFlow • Frontend foundation • No file storage</footer>
+    <script type="module" src="/js/app.js"></script>
+</body>
+
+</html>
