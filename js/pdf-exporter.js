@@ -137,49 +137,39 @@ export async function downloadHighlightsPDF(result) {
   let currentSubtopic = null;
 
   for (const highlight of result.highlights) {
-    const text = highlight.text?.trim();
+        const chapter = highlight.chapter?.trim() || null;
+        const subtopic = highlight.subtopic?.trim() || null;
 
-    if (!text) continue;
-    
-    if (highlight.chapter !== currentChapter) {
+        if (!chapter) currentChapter = null;
+        if (!subtopic) currentSubtopic = null;
 
-        currentChapter = highlight.chapter;
-        currentSubtopic = null;
+        if (chapter && chapter !== currentChapter) {
 
-        ensureSpace(50);
-        y -= 10;
+          currentChapter = chapter;
+          currentSubtopic = null;
 
-        for (const line of wrapText(currentChapter, 14)) {
+          ensureSpace(50);
+          y -= 10;
+
+          for (const line of wrapText(chapter, 14)) {
             drawLine(line, 14, true);
+          }
+
+          y -= 10;
         }
 
-        y -= 10;
-        }
+        if (subtopic && subtopic !== currentSubtopic) {
 
-        if (highlight.subtopic !== currentSubtopic) {
+          currentSubtopic = subtopic;
 
-        currentSubtopic = highlight.subtopic;
+          ensureSpace(35);
 
-        ensureSpace(35);
-
-        for (const line of wrapText(currentSubtopic, 12)) {
+          for (const line of wrapText(subtopic, 12)) {
             drawLine(line, 12, true);
+          }
+
+          y -= 5;
         }
-
-        y -= 5;
-        }
-
-    ensureSpace(45);
-
-    drawLine(`Page ${highlight.page}`, 12, true);
-
-    const lines = wrapText(text);
-
-    for (const line of lines) {
-      drawLine(line);
-    }
-
-    y -= 15;
   }
 
   const pdfBytes = await pdf.save();

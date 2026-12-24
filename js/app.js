@@ -215,120 +215,322 @@ extractBtn.addEventListener("click", async () => {
 });
 
 function displayHighlights(result) {
+  const previousScroll = readyState.scrollTop;
 
   readyState.replaceChildren();
 
   const heading = document.createElement("h3");
   heading.textContent = result.filename;
-
   readyState.appendChild(heading);
 
-  // Display how topics were identified.
-
   const info = document.createElement("p");
+  info.className = "extraction-info";
 
   info.textContent =
     `${result.totalHighlights} highlights • ` +
     `${result.totalHeadings} headings found • ` +
     `Source: ${result.headingSource}`;
 
-  info.className = "extraction-info";
-
   readyState.appendChild(info);
 
   if (!result.highlights.length) {
-
     const notice = document.createElement("p");
-
-    notice.textContent =
-      "No highlighted passages were found.";
-
+    notice.textContent = "No highlighted passages were found.";
     readyState.appendChild(notice);
-
     return;
   }
 
   let currentChapter = null;
   let currentSubtopic = null;
 
-  for (const highlight of result.highlights) {
+  result.highlights.forEach((highlight, index) => {
+    const chapter = highlight.chapter?.trim() || null;
+    const subtopic = highlight.subtopic?.trim() || null;
 
-    // ==================================
-    // DISPLAY CHAPTER
-    // ==================================
+        if (!chapter) {
+      currentChapter = null;
+    }
 
-    if (highlight.chapter !== currentChapter) {
+    if (!subtopic) {
+      currentSubtopic = null;
+    }
 
-      currentChapter = highlight.chapter;
+    // CHAPTER HEADING
+    if (chapter && chapter !== currentChapter) {
+      currentChapter = chapter;
       currentSubtopic = null;
 
-      const chapterHeading =
-        document.createElement("h3");
-
+      const chapterHeading = document.createElement("h3");
       chapterHeading.className = "chapter-heading";
-
-      chapterHeading.textContent =
-        currentChapter;
+      chapterHeading.textContent = chapter;
 
       readyState.appendChild(chapterHeading);
     }
 
-    // ==================================
-    // DISPLAY SUBTOPIC
-    // ==================================
+    if (subtopic && subtopic !== currentSubtopic) {
+      currentSubtopic = subtopic;
 
-    if (highlight.subtopic !== currentSubtopic) {
-
-      currentSubtopic = highlight.subtopic;
-
-      const topicHeading =
-        document.createElement("h4");
-
+      const topicHeading = document.createElement("h4");
       topicHeading.className = "topic-heading";
-
-      topicHeading.textContent =
-        currentSubtopic;
+      topicHeading.textContent = subtopic;
 
       readyState.appendChild(topicHeading);
     }
 
-    // ==================================
-    // DISPLAY HIGHLIGHT
-    // ==================================
-
+    // HIGHLIGHT CARD
     const card = document.createElement("article");
-
     card.className = "highlight-card";
 
-    const page = document.createElement("button");
-
-    page.type = "button";
-    page.className = "page-link";
+    const page = document.createElement("strong");
     page.textContent = `Page ${highlight.page}`;
-    page.title = `Open page ${highlight.page} in the PDF`;
-    page.addEventListener("click", () => openPdfAtPage(highlight.page));
 
     const text = document.createElement("p");
-
     text.textContent =
-      highlight.text ||
-      "Text could not be extracted.";
+      highlight.text || "Text could not be extracted.";
 
-    card.appendChild(page);
-    card.appendChild(text);
+    card.append(page, text);
 
     if (highlight.comment) {
-
       const comment = document.createElement("small");
-
-      comment.textContent =
-        `Note: ${highlight.comment}`;
-
+      comment.textContent = `Note: ${highlight.comment}`;
       card.appendChild(comment);
     }
 
+    // EDIT BUTTON
+    const editBtn = document.createElement("button");
+    editBtn.type = "button";
+    editBtn.className = "edit-topic-btn";
+    editBtn.textContent = "✏️ Edit Highlight";
+
+    editBtn.addEventListener("click", () => {
+      openTopicEditor(card, highlight, index, result);
+    });
+
+    card.appendChild(editBtn);
     readyState.appendChild(card);
+  });
+
+  readyState.scrollTop = previousScroll;
+}
+
+
+// ======================================
+// EDIT CHAPTER AND SUBTOPIC
+// ======================================
+
+function openTopicEditor(card, highlight, index, result) {
+
+  if (card.querySelector(".topic-editor")) return;
+
+  const editor = document.createElement("form");
+  editor.className = "topic-editor";
+
+  // ==================================
+  // CHAPTER FIELD
+  // ==================================
+
+  const chapterLabel = document.createElement("label");
+  chapterLabel.textContent = "Chapter";
+
+  const chapterInput = document.createElement("input");
+  chapterInput.type = "text";
+  chapterInput.value = highlight.chapter || "";
+  chapterInput.maxLength = 200;
+
+  const removeChapter = document.createElement("label");
+  removeChapter.className = "remove-heading-option";
+
+  const chapterCheckbox = document.createElement("input");
+  chapterCheckbox.type = "checkbox";
+  chapterCheckbox.checked = !highlight.chapter;
+
+  removeChapter.append(
+    chapterCheckbox,
+    document.createTextNode("Remove chapter")
+  );
+
+  // ==================================
+  // SUBTOPIC FIELD
+  // ==================================
+
+  const topicLabel = document.createElement("label");
+  topicLabel.textContent = "Subtopic";
+
+  const topicInput = document.createElement("input");
+  topicInput.type = "text";
+  topicInput.value = highlight.subtopic || "";
+  topicInput.maxLength = 200;
+
+  const removeSubtopic = document.createElement("label");
+  removeSubtopic.className = "remove-heading-option";
+
+  const topicCheckbox = document.createElement("input");
+  topicCheckbox.type = "checkbox";
+  topicCheckbox.checked = !highlight.subtopic;
+
+  removeSubtopic.append(
+    topicCheckbox,
+    document.createTextNode("Remove subtopic")
+  );
+
+  // ==================================
+  // HIGHLIGHT TEXT FIELD
+  // ==================================
+
+  const textLabel = document.createElement("label");
+  textLabel.textContent = "Highlighted Text";
+
+  const textInput = document.createElement("textarea");
+  textInput.value = highlight.text || "";
+  textInput.rows = 6;
+  textInput.required = true;
+
+  // ==================================
+  // BUTTONS
+  // ==================================
+
+  const saveBtn = document.createElement("button");
+  saveBtn.type = "submit";
+  saveBtn.textContent = "Save Changes";
+  saveBtn.className = "save-topic-btn";
+
+    // DELETE HIGHLIGHT BUTTON
+
+  const deleteBtn = document.createElement("button");
+
+  deleteBtn.type = "button";
+  deleteBtn.className = "delete-highlight-btn";
+  deleteBtn.textContent = "🗑️ Delete Highlight";
+
+  const cancelBtn = document.createElement("button");
+  cancelBtn.type = "button";
+  cancelBtn.textContent = "Cancel";
+  cancelBtn.className = "cancel-topic-btn";
+
+  chapterLabel.appendChild(chapterInput);
+  topicLabel.appendChild(topicInput);
+  textLabel.appendChild(textInput);
+
+  editor.append(
+  chapterLabel,
+  removeChapter,
+  topicLabel,
+  removeSubtopic,
+  textLabel,
+  saveBtn,
+  cancelBtn,
+  deleteBtn
+);
+
+  card.appendChild(editor);
+
+  // ==================================
+  // ENABLE / DISABLE HEADING INPUTS
+  // ==================================
+
+  function updateFields() {
+    chapterInput.disabled = chapterCheckbox.checked;
+    topicInput.disabled = topicCheckbox.checked;
   }
+
+  chapterCheckbox.addEventListener("change", updateFields);
+  topicCheckbox.addEventListener("change", updateFields);
+
+  updateFields();
+
+  // ==================================
+  // CANCEL
+  // ==================================
+
+  cancelBtn.addEventListener("click", () => {
+    editor.remove();
+  });
+
+        // ======================================
+      // DELETE INDIVIDUAL HIGHLIGHT
+      // ======================================
+
+      deleteBtn.addEventListener("click", () => {
+
+        const confirmed = confirm(
+          "Remove this highlighted passage from your notes?"
+        );
+
+        if (!confirmed) return;
+
+        // Remove only the selected highlight.
+        result.highlights.splice(index, 1);
+
+        // Update highlight count.
+        result.totalHighlights = result.highlights.length;
+
+        // Update export data.
+        extractedResult = result;
+
+        // Refresh the preview.
+        displayHighlights(result);
+
+        // Disable exports if no highlights remain.
+        const hasHighlights = result.highlights.some(
+          highlight => highlight.text?.trim()
+        );
+
+        copyBtn.disabled = !hasHighlights;
+        downloadPdfBtn.disabled = !hasHighlights;
+        downloadWordBtn.disabled = !hasHighlights;
+
+        message.textContent =
+          "Highlight removed successfully.";
+
+      });
+
+  // ==================================
+  // SAVE CHANGES
+  // ==================================
+
+  editor.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const newChapter = chapterCheckbox.checked
+      ? null
+      : chapterInput.value.trim();
+
+    const newSubtopic = topicCheckbox.checked
+      ? null
+      : topicInput.value.trim();
+
+    const newText = textInput.value.trim();
+
+    if (!newText) {
+      message.textContent =
+        "Highlighted text cannot be empty.";
+      return;
+    }
+
+    if (!chapterCheckbox.checked && !newChapter) {
+      message.textContent =
+        "Enter a chapter or select Remove chapter.";
+      return;
+    }
+
+    if (!topicCheckbox.checked && !newSubtopic) {
+      message.textContent =
+        "Enter a subtopic or select Remove subtopic.";
+      return;
+    }
+
+    // Update the specific highlighted passage.
+    result.highlights[index].chapter = newChapter;
+    result.highlights[index].subtopic = newSubtopic;
+    result.highlights[index].text = newText;
+
+    extractedResult = result;
+
+    message.textContent =
+      "Highlight updated successfully.";
+
+    displayHighlights(result);
+  });
 }
 
 
@@ -350,16 +552,29 @@ copyBtn.addEventListener("click", async () => {
     ...extractedResult.highlights
       .filter(highlight => highlight.text?.trim())
       .map(highlight => {
-    return [
-        `Chapter: ${highlight.chapter}`,
-        `Subtopic: ${highlight.subtopic}`,
-        `Page: ${highlight.page}`,
-        highlight.text
-    ].join("\n");
-    })
+
+        const lines = [];
+
+        // Include chapter only if it exists
+        if (highlight.chapter?.trim()) {
+          lines.push(`Chapter: ${highlight.chapter}`);
+        }
+
+        // Include subtopic only if it exists
+        if (highlight.subtopic?.trim()) {
+          lines.push(`Subtopic: ${highlight.subtopic}`);
+        }
+
+        lines.push(`Page: ${highlight.page}`);
+        lines.push(highlight.text);
+
+        return lines.join("\n");
+
+      })
   ].join("\n\n");
 
   try {
+
     await navigator.clipboard.writeText(content);
 
     copyBtn.textContent = "✓ Copied!";
@@ -369,8 +584,11 @@ copyBtn.addEventListener("click", async () => {
     }, 2000);
 
   } catch (error) {
+
     console.error(error);
+
     message.textContent = "Unable to copy highlights.";
+
   }
 
 });

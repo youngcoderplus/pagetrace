@@ -646,3 +646,214 @@ iframe {
     color: #c7caff;
   }
 }
+
+
+
+/* ==================================
+   EDIT TOPIC FEATURE
+================================== */
+
+.edit-topic-btn {
+  margin-top: 14px;
+  padding: 8px 14px;
+
+  background: transparent;
+  border: 1px solid #6366f1;
+  border-radius: 7px;
+
+  color: #a5b4fc;
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.edit-topic-btn:hover {
+  background: rgba(99, 102, 241, 0.15);
+}
+
+.topic-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  margin-top: 15px;
+  padding: 15px;
+
+  background: #1e293b;
+  border: 1px solid #475569;
+  border-radius: 10px;
+}
+
+.topic-editor label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.topic-editor input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+
+  padding: 10px 12px;
+
+  background: #0f172a;
+  border: 1px solid #475569;
+  border-radius: 6px;
+
+  color: #ffffff;
+  font-size: 13px;
+}
+
+.topic-editor input:focus {
+  outline: 2px solid #6366f1;
+  outline-offset: 1px;
+}
+
+.save-topic-btn {
+  padding: 10px;
+  border: none;
+  border-radius: 7px;
+
+  background: #6366f1;
+  color: white;
+
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cancel-topic-btn {
+  padding: 10px;
+  border: 1px solid #64748b;
+  border-radius: 7px;
+
+  background: transparent;
+  color: #cbd5e1;
+
+  cursor: pointer;
+}
+
+@media (prefers-color-scheme: light) {
+  .topic-editor {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+  }
+
+  .topic-editor label {
+    color: #334155;
+  }
+
+  .topic-editor input {
+    background: white;
+    color: #0f172a;
+    border-color: #94a3b8;
+  }
+
+  .cancel-topic-btn {
+    color: #334155;
+  }
+}
+
+
+
+/* Highlight text editor */
+
+.topic-editor textarea {
+  width: 100%;
+  min-height: 120px;
+  box-sizing: border-box;
+
+  padding: 12px;
+
+  background: #0f172a;
+  border: 1px solid #475569;
+  border-radius: 7px;
+
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 1.6;
+
+  resize: vertical;
+}
+
+.topic-editor textarea:focus {
+  outline: 2px solid #6366f1;
+  outline-offset: 1px;
+}
+
+/* Remove chapter/subtopic checkboxes */
+
+.topic-editor .remove-heading-option {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+
+  font-size: 12px;
+  font-weight: 400;
+  color: #cbd5e1;
+
+  cursor: pointer;
+}
+
+.topic-editor .remove-heading-option input {
+  width: 16px;
+  height: 16px;
+
+  accent-color: #6366f1;
+  cursor: pointer;
+}
+
+.topic-editor input:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (prefers-color-scheme: light) {
+  .topic-editor textarea {
+    background: white;
+    color: #0f172a;
+    border-color: #94a3b8;
+  }
+
+  .topic-editor .remove-heading-option {
+    color: #334155;
+  }
+}
+
+
+
+
+
+/* Delete Highlight Button */
+
+.delete-highlight-btn {
+  padding: 11px 14px;
+  margin-top: 8px;
+
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid #ef4444;
+  border-radius: 8px;
+
+  color: #f87171;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.delete-highlight-btn:hover {
+  background: #dc2626;
+  color: white;
+}
+
+.delete-highlight-btn:focus-visible {
+  outline: 2px solid #f87171;
+  outline-offset: 2px;
+}

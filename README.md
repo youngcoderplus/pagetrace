@@ -34,11 +34,19 @@ The experience is designed to be simple: **choose a PDF â†’ extract highlights â
 
 ### 1. PageTrace workspace
 
+<<<<<<< HEAD
 ![PageTrace upload and reading-notes workspace](images/image1.png)
 
 ### 2. Highlight review and navigation
 
 ![PageTrace highlight review and navigation interface](images/image2.png)
+=======
+![PageTrace upload and reading-notes workspace](pagetrace/images/image1.png)
+
+### 2. Highlight review and navigation
+
+![PageTrace highlight review and navigation interface](pagetrace/images/image2.png)
+>>>>>>> f4b0482 (Add highlight editing and deletion features)
 
 *Screenshots show the application during development. The interface and branding may evolve.*
 

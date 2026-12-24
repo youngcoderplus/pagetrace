@@ -57,17 +57,17 @@ export async function downloadHighlightsWord(result) {
       continue;
     }
 
-    const chapter =
-      highlight.chapter || "Chapter not identified";
+    const chapter = highlight.chapter?.trim() || null;
+    const subtopic = highlight.subtopic?.trim() || null;
 
-    const subtopic =
-      highlight.subtopic || "Subtopic not identified";
 
+    if (!chapter) currentChapter = null;
+    if (!subtopic) currentSubtopic = null;
     // ==================================
     // CHAPTER HEADING
     // ==================================
 
-    if (chapter !== currentChapter) {
+    if (chapter && chapter !== currentChapter) {
 
       currentChapter = chapter;
       currentSubtopic = null;
@@ -88,7 +88,7 @@ export async function downloadHighlightsWord(result) {
     // SUBTOPIC HEADING
     // ==================================
 
-    if (subtopic !== currentSubtopic) {
+    if (subtopic && subtopic !== currentSubtopic) {
 
       currentSubtopic = subtopic;
 
